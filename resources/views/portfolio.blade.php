@@ -1414,7 +1414,7 @@
                     @if($user && $user->foto_profil)
                         <img src="{{ asset('storage/' . $user->foto_profil) }}?v={{ time() }}" alt="{{ $user->name ?? 'Prima' }}">
                     @else
-                        <img src="{{ asset('images/profile.jpg') }}" alt="Prima">
+                        <img src="{{ asset('images/profile.jpeg') }}" alt="Prima">
                     @endif
                 </div>
                 <h2 class="profile-name">{{ $user->name ?? 'Prima' }}</h2>

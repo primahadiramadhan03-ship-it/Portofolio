@@ -69,13 +69,14 @@ class PortfolioController extends Controller
                     }
                 }
             ],
-            'message' => 'required|string|min:5',
+            'message' => 'required|string|min:5|max:2000',
         ], [
             'name.required' => 'Nama pengirim wajib diisi.',
             'email.required' => 'Email pengirim wajib diisi.',
             'email.email' => 'Format email atau domain tidak valid. Pastikan Anda memasukkan email asli yang aktif.',
             'message.required' => 'Pesan wajib diisi.',
-            'message.min' => 'Pesan minimal terdiri dari 5 karakter.'
+            'message.min' => 'Pesan minimal terdiri dari 5 karakter.',
+            'message.max' => 'Pesan maksimal 2000 karakter.'
         ]);
 
         Kontak::create([

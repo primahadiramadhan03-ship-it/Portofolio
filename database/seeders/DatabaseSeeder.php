@@ -13,15 +13,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'primhad03@gmail.com'],
-            [
+        // Hanya buat akun default jika tabel users masih benar-benar kosong
+        if (User::count() === 0) {
+            User::create([
                 'name' => 'PRIMA HADI RAMADHAN',
+                'email' => 'primhad03@gmail.com',
                 'password' => Hash::make('password123'),
                 'alamat' => 'Jakarta, Indonesia',
                 'status' => 'Available for Work',
                 'link_github' => 'https://github.com/prima',
-            ]
-        );
+            ]);
+        }
     }
 }

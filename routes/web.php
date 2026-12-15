@@ -7,12 +7,12 @@ use App\Http\Controllers\AuthController;
 
 // === AUTENTIKASI ===
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // === HALAMAN UTAMA (FRONTEND) ===
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
-Route::post('/send-message', [PortfolioController::class, 'sendContact'])->name('contact.send');
+Route::post('/send-message', [PortfolioController::class, 'sendContact'])->name('contact.send')->middleware('throttle:5,1');
 
 // === ADMIN DASHBOARD (BACKEND - PROTECTED) ===
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {

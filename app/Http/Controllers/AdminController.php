@@ -45,11 +45,11 @@ class AdminController extends Controller
         ]);
 
         if ($request->hasFile('foto_profil')) {
-            if ($user->foto_profil) Storage::delete('public/' . $user->foto_profil);
+            if ($user->foto_profil) Storage::disk('public')->delete($user->foto_profil);
             $validated['foto_profil'] = $request->file('foto_profil')->store('profiles', 'public');
         }
         if ($request->hasFile('cv')) {
-            if ($user->cv) Storage::delete('public/' . $user->cv);
+            if ($user->cv) Storage::disk('public')->delete($user->cv);
             $validated['cv'] = $request->file('cv')->store('cv', 'public');
         }
 
@@ -94,7 +94,7 @@ class AdminController extends Controller
         ]);
 
         if ($request->hasFile('aboutme_gambar')) {
-            if ($about->aboutme_gambar) Storage::delete('public/' . $about->aboutme_gambar);
+            if ($about->aboutme_gambar) Storage::disk('public')->delete($about->aboutme_gambar);
             $data['aboutme_gambar'] = $request->file('aboutme_gambar')->store('about', 'public');
         }
 
@@ -179,7 +179,7 @@ class AdminController extends Controller
 
         if ($request->hasFile('foto')) {
             if ($portfolio->foto) {
-                Storage::delete('public/' . $portfolio->foto);
+                Storage::disk('public')->delete($portfolio->foto);
             }
             $data['foto'] = $request->file('foto')->store('portfolios', 'public');
         }
@@ -193,7 +193,7 @@ class AdminController extends Controller
     {
         $portfolio = Portofolio::findOrFail($id);
         if ($portfolio->foto) {
-            Storage::delete('public/' . $portfolio->foto);
+            Storage::disk('public')->delete($portfolio->foto);
         }
         $portfolio->delete();
         return back()->with('success', 'Portfolio berhasil dihapus!');

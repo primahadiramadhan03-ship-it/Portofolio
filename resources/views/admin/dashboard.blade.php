@@ -355,10 +355,10 @@
                                     </td>
                                     <td>
                                         <div style="display: flex; gap: 8px; align-items: center;">
-                                            <button type="button" class="btn" style="background: #3b82f6; color: white; padding: 6px 12px; font-size: 12px;" onclick='openEditSkillModal(@json($skill))'>
+                                            <button type="button" class="btn" style="background: #3b82f6; color: white; padding: 6px 12px; font-size: 12px;" onclick='openEditSkillModal(@json($skill, JSON_HEX_APOS | JSON_HEX_QUOT))'>
                                                 <i class="fas fa-edit"></i> Edit
                                             </button>
-                                            <form action="{{ route('admin.skills.delete', $skill->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus skill {{ $skill->judul_perskill }}?');">
+                                            <form action="{{ route('admin.skills.delete', $skill->id) }}" method="POST" data-name="{{ $skill->judul_perskill }}" onsubmit="return confirm('Yakin ingin menghapus skill ' + this.dataset.name + '?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn" style="background: #ef4444; color: white; padding: 6px 12px; font-size: 12px;">
@@ -431,7 +431,7 @@
                                     <td><span style="background: rgba(0, 212, 170, 0.1); color: var(--primary-color); padding: 4px 10px; border-radius: 4px; font-size: 12px; text-transform: uppercase;">{{ $item->kategori }}</span></td>
                                     <td>
                                         <div style="display: flex; gap: 8px; align-items: center;">
-                                            <button type="button" class="btn" style="background: #3b82f6; color: white; padding: 6px 12px; font-size: 12px;" onclick='openEditPortfolioModal(@json($item))'>
+                                            <button type="button" class="btn" style="background: #3b82f6; color: white; padding: 6px 12px; font-size: 12px;" onclick='openEditPortfolioModal(@json($item, JSON_HEX_APOS | JSON_HEX_QUOT))'>
                                                 <i class="fas fa-edit"></i> Edit
                                             </button>
                                             <form action="{{ route('admin.portfolio.delete', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus item ini?');">
@@ -494,7 +494,7 @@
                                 <strong>{{ $msg->nama_pengirim }}</strong>
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     <small style="color: var(--text-secondary);">{{ $msg->created_at ? $msg->created_at->format('d M Y, H:i') : '' }}</small>
-                                    <form action="{{ route('admin.message.delete', $msg->id) }}" method="POST" onsubmit="return confirm('Hapus pesan dari {{ $msg->nama_pengirim }}?');" style="display: inline;">
+                                    <form action="{{ route('admin.message.delete', $msg->id) }}" method="POST" data-name="{{ $msg->nama_pengirim }}" onsubmit="return confirm('Hapus pesan dari ' + this.dataset.name + '?');" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn" style="background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 4px 8px; font-size: 11px; border-radius: 4px;">
@@ -667,8 +667,6 @@
             if (fileName) { display.textContent = 'File terpilih: ' + fileName; display.style.display = 'block'; } 
             else { display.style.display = 'none'; }
         }
-
-        function logout() { if (confirm('Yakin ingin logout?')) { window.location.href = '/'; } }
 
         function toggleAdminPassword(el) {
             const input = document.getElementById('adminPasswordInput');

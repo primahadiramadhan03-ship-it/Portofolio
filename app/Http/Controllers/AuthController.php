@@ -28,15 +28,10 @@ class AuthController extends Controller
         $input = trim($request->input('email'));
         $password = $request->input('password');
 
-        // 1. Cari user berdasarkan email yang diinput
+        // 1. Cari user berdasarkan email yang terdaftar
         $user = User::where('email', $input)->first();
 
-        // 2. Jika tidak ditemukan, cari fallback (karena website portofolio pribadi hanya memiliki 1 akun admin)
-        if (!$user) {
-            $user = User::first();
-        }
-
-        // 3. Verifikasi password
+        // 2. Verifikasi email & password secara ketat
         if ($user && Hash::check($password, $user->password)) {
             Auth::login($user, $request->boolean('remember'));
             $request->session()->regenerate();
