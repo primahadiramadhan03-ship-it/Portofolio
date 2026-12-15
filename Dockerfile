@@ -47,6 +47,7 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 
 # Install production dependencies
 ENV COMPOSER_ALLOW_SUPERUSER=1
+ENV LOG_CHANNEL=stderr
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 EXPOSE 80
