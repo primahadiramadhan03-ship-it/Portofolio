@@ -33,12 +33,19 @@
             overflow: hidden;
         }
 
+        html {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
             position: relative;
             background-image: 
                 radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
@@ -1068,13 +1075,15 @@
         /* Responsive Design */
         @media (max-width: 1200px) {
             .hero-content {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 60px;
             }
 
             .hero-text {
                 padding-left: 0;
                 text-align: center;
+                min-width: 0;
+                width: 100%;
             }
 
             .hero-title {
@@ -1087,14 +1096,21 @@
         }
 
         @media (max-width: 768px) {
+            section {
+                overflow-x: hidden;
+            }
+
             .hero {
                 margin-top: 75px;
-                padding: 40px 20px;
+                padding: 35px 18px;
+                width: 100%;
+                overflow-x: hidden;
             }
 
             .hero-content {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 40px;
+                width: 100%;
             }
 
             .hero-text {
@@ -1274,7 +1290,15 @@
 
             .profile-card {
                 max-width: 100%;
+                width: 100%;
                 padding: 25px 15px;
+                margin: 0 auto;
+            }
+
+            .info-item span,
+            .info-item a {
+                word-break: break-word;
+                overflow-wrap: anywhere;
             }
 
             .profile-image {
