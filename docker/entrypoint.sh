@@ -7,15 +7,18 @@ echo "Starting deployment entrypoint..."
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache || true
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache || true
 
+# Ensure no stale config cache before running migrations
+php artisan config:clear || true
+
 # Create storage symlink
 php artisan storage:link || true
 
 # Run migrations and seeders
 if [ -n "$DB_HOST" ] || [ -n "$DATABASE_URL" ]; then
     echo "Running database migrations..."
-    php artisan migrate --force || true
+    php artisan migrate --force
     echo "Running database seeders..."
-    php artisan db:seed --force || true
+    php artisan db:seed --force
 fi
 
 # Cache configurations for production performance
