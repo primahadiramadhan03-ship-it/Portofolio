@@ -3,6 +3,10 @@ set -e
 
 echo "Starting deployment entrypoint..."
 
+# Ensure storage permissions (important when mounting Railway Volumes)
+chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache || true
+chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache || true
+
 # Create storage symlink
 php artisan storage:link || true
 
