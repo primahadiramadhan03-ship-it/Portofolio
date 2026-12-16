@@ -8,9 +8,6 @@
         <li><a href="{{ url('/#skills') }}">Skills</a></li>
         <li><a href="{{ url('/#portfolio') }}">Portfolio</a></li>
         <li><a href="{{ url('/#contact') }}">Contact</a></li>
-        @auth
-            <li><a href="{{ route('admin.dashboard') }}" style="color: var(--primary-color);"><i class="fas fa-cog"></i> Admin</a></li>
-        @endauth
     </ul>
 
     @php
@@ -55,9 +52,6 @@
         <li><a href="{{ url('/#skills') }}">Skills</a></li>
         <li><a href="{{ url('/#portfolio') }}">Portfolio</a></li>
         <li><a href="{{ url('/#contact') }}">Contact</a></li>
-        @auth
-            <li><a href="{{ route('admin.dashboard') }}" style="color: var(--primary-color);"><i class="fas fa-cog"></i> Admin Panel</a></li>
-        @endauth
     </ul>
     @if($navGithub || $navLinkedin || $navInstagram)
         <div class="mobile-social" style="display: flex; gap: 15px; padding: 15px 10px 5px; border-top: 1px solid var(--border-color); margin-top: 10px;">
