@@ -765,8 +765,9 @@
         /* Portfolio Section */
         .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 380px));
+            justify-content: center;
+            gap: 32px;
         }
 
         .portfolio-card {
@@ -775,6 +776,9 @@
             border-radius: 16px;
             overflow: hidden;
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
         }
 
         .portfolio-card:hover {
@@ -786,7 +790,7 @@
         .portfolio-image {
             position: relative;
             overflow: hidden;
-            height: 250px;
+            height: 220px;
         }
 
         .portfolio-image img {
@@ -801,7 +805,10 @@
         }
 
         .portfolio-info {
-            padding: 25px;
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .portfolio-title {
@@ -827,6 +834,7 @@
             font-size: 14px;
             font-weight: 600;
             transition: gap 0.3s ease;
+            margin-top: auto;
         }
 
         .portfolio-link:hover {
